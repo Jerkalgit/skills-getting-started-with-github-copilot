@@ -63,10 +63,6 @@ activities = {
         "max_participants": 18,
         "participants": ["amelia@mergington.edu", "ethan@mergington.edu"]
     },
-    if email in activity["participants"]:
-        raise HTTPException(status_code=400, detail="Student is already signed up")
-
-    
     "Debate Team": {
         "description": "Build public speaking and argumentation skills through debates",
         "schedule": "Tuesdays, 3:30 PM - 5:00 PM",
@@ -102,6 +98,9 @@ def signup_for_activity(activity_name: str, email: str):
     # Get the specific activity
     activity = activities[activity_name]
 
-    # Validate student is not already signed up# Add student
+    # Validate student is not already signed up
+    if email in activity["participants"]:
+        raise HTTPException(status_code=400, detail="Student is already signed up")
+
     activity["participants"].append(email)
     return {"message": f"Signed up {email} for {activity_name}"}
