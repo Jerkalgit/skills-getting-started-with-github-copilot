@@ -118,17 +118,3 @@ def unregister_participant(activity_name: str, email: str):
 
     activity["participants"].remove(email)
     return {"message": f"Unregistered {email} from {activity_name}"}
-
-
-@app.delete("/activities/{activity_name}/participants/{email}")
-def unregister_participant_from_path(activity_name: str, email: str):
-    """Remove a participant using the participant email in the URL."""
-    if activity_name not in activities:
-        raise HTTPException(status_code=404, detail="Activity not found")
-
-    activity = activities[activity_name]
-    if email not in activity["participants"]:
-        raise HTTPException(status_code=404, detail="Participant not found")
-
-    activity["participants"].remove(email)
-    return {"message": f"Unregistered {email} from {activity_name}"}
